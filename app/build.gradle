@@ -1,4 +1,16 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.dailymenu.app'; compileSdk 35
- defaultConfig { applicationId 'com.dailymenu.app'; minSdk 26; targetSdk 34; versionCode 4; versionName '1.3.0' }
+ defaultConfig { applicationId 'com.dailymenu.app'; minSdk 26; targetSdk 34; versionCode 5; versionName '1.4.0' }
 }
+def generatedIcons = layout.buildDirectory.dir('generated/launcherRes')
+tasks.register('generateLauncherIcon') {
+ inputs.file(rootProject.file('assets/launcher.webp.b64'))
+ outputs.dir(generatedIcons)
+ doLast {
+   def dest = new File(generatedIcons.get().asFile, 'drawable-nodpi/launcher.webp')
+   dest.parentFile.mkdirs()
+   dest.bytes = rootProject.file('assets/launcher.webp.b64').text.trim().decodeBase64()
+ }
+}
+android.sourceSets.main.res.srcDir(generatedIcons)
+tasks.named('preBuild').configure { dependsOn('generateLauncherIcon') }
