@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.dailymenu.app'; compileSdk 35
- defaultConfig { applicationId 'com.dailymenu.app'; minSdk 26; targetSdk 34; versionCode 5; versionName '1.4.0' }
+ defaultConfig { applicationId 'com.dailymenu.app'; minSdk 26; targetSdk 34; versionCode 6; versionName '1.4.1' }
 }
 def generatedIcons = layout.buildDirectory.dir('generated/launcherRes')
 tasks.register('generateLauncherIcon') {
